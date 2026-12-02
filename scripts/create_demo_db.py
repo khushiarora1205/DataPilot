@@ -4,14 +4,21 @@ from psycopg2.extensions import ISOLATION_LEVEL_AUTOCOMMIT
 import os
 from dotenv import load_dotenv
 
-# Load your password from .env
+# Load local configuration from .env
 load_dotenv()
 
 # Configuration
-DB_USER = "apple"
-DB_PASSWORD = "admin"  # The password you set earlier
-DB_HOST = "localhost"
-NEW_DB_NAME = "demoDb"
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = os.getenv("DB_PORT", "5432")
+NEW_DB_NAME = os.getenv("DB_NAME", "demoDb")
+
+if not all([DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, NEW_DB_NAME]):
+    raise RuntimeError(
+        "Missing database configuration. Set DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, "
+        "and DB_NAME in your local .env file."
+    )
 
 def create_database():
     """Creates the demoDb database if it doesn't exist."""
@@ -21,7 +28,8 @@ def create_database():
             dbname="postgres", 
             user=DB_USER, 
             password=DB_PASSWORD, 
-            host=DB_HOST
+            host=DB_HOST,
+            port=DB_PORT
         )
         con.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
         cursor = con.cursor()
@@ -47,7 +55,8 @@ def create_table_and_data():
             dbname=NEW_DB_NAME, 
             user=DB_USER, 
             password=DB_PASSWORD, 
-            host=DB_HOST
+            host=DB_HOST,
+            port=DB_PORT
         )
         cursor = con.cursor()
 

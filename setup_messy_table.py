@@ -8,13 +8,19 @@ import os
 load_dotenv()
 
 # --- CONFIGURATION ---
-DB_USER = "apple"
-DB_PASSWORD = "admin"
-DB_HOST = "localhost"
-DB_PORT = "5432"
-DB_NAME = "demoDb"
-NEW_TABLE_NAME = "messy_employees" # Name of the new table
-CSV_FILE = "/Users/apple/Documents/AgenticAI_EDA/data/messy_data.csv"        # The file you uploaded
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = os.getenv("DB_PORT", "5432")
+DB_NAME = os.getenv("DB_NAME", "demoDb")
+NEW_TABLE_NAME = "messy_employees"  # Name of the new table
+CSV_FILE = os.getenv("MESSY_DATA_CSV", os.path.join(os.path.dirname(__file__), "data", "messy_data.csv"))
+
+if not all([DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME]):
+    raise RuntimeError(
+        "Missing database configuration. Set DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, "
+        "and DB_NAME in your local .env file."
+    )
 
 def create_and_load_table():
     try:

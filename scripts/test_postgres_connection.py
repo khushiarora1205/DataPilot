@@ -6,11 +6,17 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # --- CONNECTION DETAILS ---
-DB_HOST = "localhost"
-DB_PORT = "5432"
-DB_NAME = "demoDb"     # Connecting to your existing database
-DB_USER = "apple"      # Your Mac username 
-DB_PASSWORD = "admin" 
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = os.getenv("DB_PORT", "5432")
+DB_NAME = os.getenv("DB_NAME", "demoDb")
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+
+if not all([DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME]):
+    raise RuntimeError(
+        "Missing database configuration. Set DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, "
+        "and DB_NAME in your local .env file."
+    )
 
 try:
     print(f"🔌 Attempting to connect to '{DB_NAME}' as '{DB_USER}'...")
