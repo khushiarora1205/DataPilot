@@ -1,11 +1,30 @@
+# --- Data ---
 pandas==2.1.3
 numpy==1.26.2
+openpyxl==3.1.2
+
+# --- Database ---
 sqlalchemy==2.0.25
 psycopg2-binary==2.9.9
-requests==2.31.0
-openpyxl==3.1.2
+
+# --- Backend (FastAPI) ---
 fastapi==0.109.2
 uvicorn==0.27.0
+python-multipart   # needed by FastAPI for file uploads
+aiohttp            # used by the /clean-api endpoint
+pydantic>=2        # answer formats for the AI (installed with FastAPI anyway)
+
+# --- Frontend (Streamlit) ---
 streamlit==1.30.0
-great-expectations==0.17.22
-scikit-learn==1.3.2
+plotly
+requests==2.31.0
+
+# --- AI ---
+python-dotenv
+langchain-google-genai
+# (langgraph is no longer used: the old single-step graph did nothing the plain code doesn't)
+
+# TIP: once everything runs on your machine, pin the newly added packages to the versions
+# you actually have, so the project installs the same way for everyone. Run:
+#   pip freeze | grep -i -E "langchain|dotenv|plotly|aiohttp|multipart"
+# and replace the un-pinned lines above with those exact versions.
